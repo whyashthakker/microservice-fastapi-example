@@ -11,4 +11,5 @@ services:
     restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1
+      - AUTH_KEY=${AUTH_KEY}
 

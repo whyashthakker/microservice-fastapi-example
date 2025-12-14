@@ -3,15 +3,28 @@
 FastAPI joke generator that returns a random joke via HTTP API.
 """
 
+import os
 import random
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException, Depends
 from pydantic import BaseModel
+
+# Get auth key from environment variable (required)
+AUTH_KEY = os.getenv("AUTH_KEY")
+if not AUTH_KEY:
+    raise ValueError("AUTH_KEY environment variable is required")
 
 app = FastAPI(title="Joke Generator API", description="A simple API that returns random jokes")
 
 
 class JokeResponse(BaseModel):
     joke: str
+
+
+async def verify_auth_key(auth_key: str = Header(..., alias="auth-key")):
+    """Dependency to verify the auth-key header."""
+    if auth_key != AUTH_KEY:
+        raise HTTPException(status_code=401, detail="Invalid or missing auth-key")
+    return auth_key
 
 
 def get_random_joke():
@@ -34,13 +47,13 @@ def get_random_joke():
 
 
 @app.get("/", response_model=JokeResponse)
-async def root():
+async def root(auth_key: str = Depends(verify_auth_key)):
     """Root endpoint that returns a random joke."""
     return {"joke": get_random_joke()}
 
 
 @app.get("/joke", response_model=JokeResponse)
-async def get_joke():
+async def get_joke(auth_key: str = Depends(verify_auth_key)):
     """Endpoint that returns a random joke."""
     return {"joke": get_random_joke()}
 
