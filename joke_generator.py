@@ -26,7 +26,8 @@ def get_random_joke():
         "Why don't programmers like nature? It has too many bugs!",
         "How do you organize a space party? You planet!",
         "Why did the coffee file a police report? It got mugged!",
-        "What's the best thing about Switzerland? I don't know, but the flag is a big plus!"
+        "What's the best thing about Switzerland? I don't know, but the flag is a big plus!",
+        "Why did the computer keep sneezing? It has a virus!"
     ]
     
     return random.choice(jokes)
