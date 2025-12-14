@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  joke-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: joke-generator-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
